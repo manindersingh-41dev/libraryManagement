@@ -1,0 +1,83 @@
+{% extends 'library/base.html' %}
+
+{% block body %}
+
+    <div class="bg-base-bg rounded-3xl p-8 shadow-neumorphic w-full max-w-4xl mx-auto my-10 space-y-10">
+        <!-- Header -->
+        <header class="text-center">
+            <h1 class="text-4xl font-bold text-primary-text text-soft-shadow">Complete Your Profile</h1>
+            <p class="text-primary-text mt-2">Fill in your details to get the most out of your membership.</p>
+        </header>
+        
+        <!-- Profile Form -->
+        <main>
+            <form class="space-y-8" method="post">
+                {% csrf_token %}
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                    <!-- Left Column: Profile Picture -->
+                    <div class="md:col-span-1 flex flex-col items-center gap-4">
+                        <label class="block text-lg font-bold text-primary-text mb-2">Profile Picture</label>
+                        <div class="bg-base-bg p-4 rounded-full shadow-neumorphic">
+                            <div class="w-40 h-40 rounded-full bg-base-bg shadow-neumorphic-inset flex items-center justify-center">
+                                <img id="profile-preview" src="https://placehold.co/160x160/E6ECF5/6D83A3?text=Upload" alt="Profile picture preview" class="rounded-full w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <button type="button" class="px-6 py-2 rounded-full shadow-neumorphic text-primary-text font-bold hover:shadow-neumorphic-inset">
+                            Upload Image
+                        </button>
+                    </div>
+
+                    <!-- Right Column: User Details -->
+                    <div class="md:col-span-2 space-y-6">
+                        <div>
+                            <label for="full-name" class="block text-sm font-bold text-primary-text mb-2">Full Name</label>
+
+                            {{form.member_name}}
+                            
+                        </div>
+                        <div>
+                            <label for="contact" class="block text-sm font-bold text-primary-text mb-2">Contact Number</label>
+                            {{form.member_contact}}
+                        </div>
+                        <div>
+                            <label for="address" class="block text-sm font-bold text-primary-text mb-2">Street Address</label>
+                            {{form.member_address}}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Me Section -->
+                <div class="pt-4">
+                    <label for="about-me" class="block text-sm font-bold text-primary-text mb-2">About Me</label>
+                    <textarea id="about-me" rows="4" placeholder="Tell us a little about your reading interests..." class="w-full bg-base-bg rounded-2xl shadow-neumorphic-inset p-6 text-primary-text placeholder-primary-text/50 focus:outline-none"></textarea>
+                </div>
+
+                <!-- Error Message Placeholder -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <!-- UPDATED ERROR MESSAGE BOX -->
+                        <div class="flex items-center justify-center space-x-2 rounded-xl bg-error-bg p-3 shadow-neumorphic-sm text-error-text font-bold animate-shake">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
+                            <span>{{ message }}</span>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <!-- Submit Button -->
+                <div class="flex justify-end pt-6 gap-4">
+                    <a href="{%url 'library:home'%}" type="button" class="px-10 py-4 rounded-full shadow-neumorphic bg-active-element text-dark-element font-bold text-lg hover:shadow-neumorphic-inset active:bg-base-bg transition-all duration-200">
+                        Later
+                    </a>
+                    
+                    <button type="submit" class="px-10 py-4 rounded-full shadow-neumorphic bg-active-element text-dark-element font-bold text-lg hover:shadow-neumorphic-inset active:bg-base-bg transition-all duration-200">
+                        Save Profile
+                    </button>
+                </div>
+            </form>
+        </main>
+    </div>
+    
+
+{% endblock body %}

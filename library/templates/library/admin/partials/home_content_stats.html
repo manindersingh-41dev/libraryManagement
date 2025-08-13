@@ -1,0 +1,49 @@
+ <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-base-bg rounded-2xl p-6 shadow-neumorphic itm">
+                        <p class="text-4xl font-extrabold text-dark-element mt-2 text-center">
+                            {{totalBooks}}
+                        </p>
+                        <h3 class="font-bold text-primary-text text-center"> Different Books </h3>
+                    </div>
+                    
+                    <div class="bg-base-bg rounded-2xl p-6 shadow-neumorphic">
+                        <p class="text-4xl font-extrabold text-dark-element mt-2 text-center">
+                            {{currentlyIssued}}
+                        </p>
+                        <h3 class="font-bold text-primary-text text-center">Books Issued</h3>
+                    </div>
+
+                    <div class="bg-base-bg rounded-2xl p-6 shadow-neumorphic">
+                        <p class="text-4xl font-extrabold text-dark-element mt-2 text-center">
+                            {{totalMembers}}
+                        </p>
+                        <h3 class="font-bold text-primary-text text-center">Active Members</h3>
+                    </div>
+
+                    <div class="bg-base-bg rounded-2xl p-6 shadow-neumorphic">
+                        <p class="text-4xl font-extrabold text-red-500 mt-2 text-center">
+                            {{overdueRecords}}
+                        </p>
+                        <h3 class="font-bold text-primary-text text-centeranalyse ">Overdue Books</h3>
+                    </div>
+                </section>
+                
+                <!-- Recent Activity & Overdue Books -->
+                <section class="grid grid-cols-1 lg:grid-cols-5 gap-6 flex-1">
+                    <div class="lg:col-span-3 bg-base-bg rounded-2xl p-6 shadow-neumorphic-inset">
+                        <h3 class="text-xl font-bold text-dark-element mb-4">Recent Activity</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4"><div class="w-12 h-12 rounded-full bg-table-stripe shadow-neumorphic flex items-center justify-center font-bold text-dark-element">JD</div><div><p class="text-primary-text"><span class="font-bold text-dark-element">John Doe</span> registered as a new member.</p><span class="text-sm text-primary-text/70">10 minutes ago</span></div></div>
+                            <div class="flex items-center gap-4"><div class="w-12 h-12 rounded-full bg-table-stripe shadow-neumorphic flex items-center justify-center font-bold text-dark-element">JS</div><div><p class="text-primary-text">Book <span class="font-bold text-dark-element">"The Midnight Library"</span> was issued to Jane Smith.</p><span class="text-sm text-primary-text/70">1 hour ago</span></div></div>
+                            <div class="flex items-center gap-4"><div class="w-12 h-12 rounded-full bg-table-stripe shadow-neumorphic flex items-center justify-center font-bold text-dark-element">NB</div><div><p class="text-primary-text">New book added: <span class="font-bold text-dark-element">"Project Hail Mary"</span>.</p><span class="text-sm text-primary-text/70">3 hours ago</span></div></div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2 bg-base-bg rounded-2xl p-6 shadow-neumorphic-inset">
+                        <h3 class="text-xl font-bold text-dark-element mb-4">Top Overdue Books</h3>
+                        <div class="space-y-3">
+                            <div class="p-3 bg-base-bg rounded-lg shadow-neumorphic"><p class="font-bold text-primary-text">The Four Winds</p><span class="text-sm text-red-500">10 days overdue</span></div>
+                            <div class="p-3 bg-base-bg rounded-lg shadow-neumorphic"><p class="font-bold text-primary-text">Dune</p><span class="text-sm text-red-500">8 days overdue</span></div>
+                            <div class="p-3 bg-base-bg rounded-lg shadow-neumorphic"><p class="font-bold text-primary-text">A Promised Land</p><span class="text-sm text-red-500">5 days overdue</span></div>
+                        </div>
+                    </div>
+                </section>

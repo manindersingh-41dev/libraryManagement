@@ -1,0 +1,66 @@
+{% extends 'library/base.html' %}
+
+{% block content %}
+
+        <!-- Header -->
+        <header class="text-center">
+            <h1 class="text-5xl font-bold text-primary-text text-soft-shadow">My Issued Books</h1>
+            <p class="text-primary-text mt-2 text-lg">A record of your currently borrowed books.</p>
+        </header>
+        
+        <!-- Main Content: Issued Books Table -->
+        <main>
+            {% if issued_list %}
+            <div class="bg-base-bg rounded-2xl shadow-neumorphic-inset p-4 sm:p-6">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <!-- Table Head -->
+                        <thead class="text-primary-text font-bold text-lg">
+                            <tr>
+                                <th class="p-4">Book Title</th>
+                                <th class="p-4">Author</th>
+                                <th class="p-4">Date Issued</th>
+                                <th class="p-4">Due Date</th>
+                                <!-- <th class="p-4 text-center">Action</th> -->
+                            </tr>
+                        </thead>
+                        <!-- Table Body -->
+                        <tbody class="text-primary-text font-medium">
+                                {% for issued in issued_list %}
+                                    <tr class="bg-table-stripe">
+                                        <td class="p-4 rounded-l-xl"> {{ issued.serial.book }} </td>
+                                        <td class="p-4"> {{ issued.serial.book.AuthorId }} </td>
+                                        <td class="p-4"> {{ issued.issueDate }} </td>
+                                        <!-- <td class="p-4 font-bold text-error-text"> {{issued.returningDate}} </td> -->
+                                        <td class="p-4 font-bold {% now 'U' as current_timestamp %}{% if issued.returningDate|date:'U' < current_timestamp %} text-error-text {% else %} text-success-text {% endif %}">
+                                            {{ issued.returningDate|date:'F j, Y' }}
+                                        </td>
+                                        
+                                    </tr>
+                                    <!-- Spacer Row -->
+                                    <tr><td class="h-2"></td></tr>
+                                {% endfor %}
+                            
+                             <!-- Empty State (Uncomment to view) -->
+                            
+                            
+                        </tbody>
+                    </table>
+                    
+                </div>
+            </div>
+
+            {%else%}
+                    
+                <div colspan="5" class="text-center p-10">
+                    <div class="bg-base-bg rounded-2xl shadow-neumorphic-inset p-10">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-16 w-16 text-primary-text/50" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                        <h3 class="mt-4 text-2xl font-bold text-dark-element">No Books Issued</h3>
+                        <p class="mt-2 text-primary-text">You haven't borrowed any books yet. Visit the library to get started!</p>
+                    </div>
+                </div>
+                    
+            {% endif %}
+        </main>
+
+{% endblock content %}

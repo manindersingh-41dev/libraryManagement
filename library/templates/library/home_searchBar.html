@@ -1,0 +1,11 @@
+<form action="{% url 'library:allBooks' %}" method="POST">
+    {% csrf_token %}
+    <div class="flex items-center">
+        <div class="flex-grow bg-base-bg rounded-full shadow-neumorphic-inset flex items-center px-6 py-3">
+            <input type="text" name="query" placeholder="Home | Catalog" class="w-full bg-transparent focus:outline-none text-primary-text font-medium text-lg"/>
+        </div>
+        <button type="submit" class="bg-dark-element rounded-full shadow-neumorphic-sm p-4 -ml-10">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+    </div>
+</form>

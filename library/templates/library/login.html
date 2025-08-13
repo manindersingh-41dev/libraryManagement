@@ -1,0 +1,72 @@
+{% extends 'library/base.html' %}
+
+{% block body %}
+
+<div class="bg-base-bg rounded-3xl p-8 shadow-neumorphic w-full max-w-md space-y-8">
+
+    <!-- Header -->
+    <header class="text-center">
+        <h1 class="text-4xl font-bold text-primary-text text-soft-shadow">Welcome Back!</h1>
+        <p class="text-primary-text mt-2">Sign in to access your account.</p>
+    </header>
+    
+    <!-- Login Form -->
+    <main>
+        <form class="space-y-6" method="post">
+            {% csrf_token %}
+            <!-- Email Field -->
+            <div>
+                <label for="username" class="block text-sm font-bold text-primary-text mb-2">Username</label>
+                <input type="username" id="username" name="username" placeholder="Kittu" class="w-full bg-base-bg rounded-full shadow-neumorphic-inset px-6 py-3 text-primary-text placeholder-primary-text/50 focus:outline-none">
+            </div>
+
+            <!-- Password Field -->
+            <div>
+                <div class="flex justify-between items-center">
+                    <label for="password" class="block text-sm font-bold text-primary-text mb-2">Password</label>
+                    <a href="#" class="text-sm text-primary-text hover:text-dark-element">Forgot?</a>
+                </div>
+                <input type="password" id="password" name="password" placeholder="••••••••" class="w-full bg-base-bg rounded-full shadow-neumorphic-inset px-6 py-3 text-primary-text placeholder-primary-text/50 focus:outline-none">
+            </div>
+
+            <!-- Error Message Placeholder -->
+            {% if messages %}
+                    {% for message in messages %}
+                        <!-- UPDATED ERROR MESSAGE BOX -->
+                        <div class="flex items-center justify-center space-x-2 rounded-xl bg-error-bg p-3 shadow-neumorphic-sm text-error-text font-bold animate-shake">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
+                            <span>{{ message }}</span>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+
+                {% if next %}
+                    <input type="hidden" name="next" value="{{ next }}">
+                {% endif %}
+
+
+            <!-- Submit Button -->
+            <div class="pt-4">
+                <button type="submit" class="w-full px-8 py-4 rounded-full shadow-neumorphic text-dark-element font-bold text-lg bg-active-element hover:shadow-neumorphic-inset active:bg-base-bg transition-all duration-200">
+                    Sign In
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Footer Link -->
+    <footer class="text-center">
+        <p class="text-primary-text">
+            Don't have an account? 
+            <a href="{% url 'library:signup' %}" class="font-bold text-dark-element hover:underline">Sign Up</a>
+        </p>
+    </footer>
+</div>
+
+
+
+
+{% endblock body %}

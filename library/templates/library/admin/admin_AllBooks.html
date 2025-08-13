@@ -1,0 +1,52 @@
+{% extends 'library/admin/admin_base.html' %}
+{% load library_extras %}
+
+{% block content %}
+
+
+    <main class="w-3/4 flex flex-col gap-6 overflow-y-auto pr-2 rounded-2xl">
+        <header class="bg-base-bg w-full rounded-2xl p-4 shadow-neumorphic flex justify-between items-center">
+            <h2 class="text-2xl font-bold text-primary-text text-soft-shadow">Manage All Books</h2>
+            
+            
+            
+            <a href="{% url 'library:admin_AddNewBook' %}">
+                <button class="flex items-center gap-2 font-bold text-white bg-dark-element px-6 py-3 rounded-xl shadow-neumorphic hover:bg-primary-text transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" /></svg>
+                    <span>Add New Book</span>
+                </button>
+            </a>
+        </header>
+
+        {% csrf_token %}
+        
+        <section class="bg-base-bg w-full rounded-2xl p-4 shadow-neumorphic flex flex-col md:flex-row justify-between items-center gap-4">
+            
+            {% include 'library/admin/admin_searchbar.html' with placeholder_t="Search books" name="searchBook" target="books-table" id="bookTable"%}
+            
+            <div class="flex gap-4">
+                <select class="bg-base-bg text-primary-text font-semibold rounded-lg shadow-neumorphic-sm focus:outline-none p-3">
+                    <option>Filter by Genre</option>
+                    <option>Science Fiction</option>
+                    <option>Fantasy</option>
+                    <option>Mystery</option>
+                    <option>Non-Fiction</option>
+                </select>
+                <select class="bg-base-bg text-primary-text font-semibold rounded-lg shadow-neumorphic-sm focus:outline-none p-3">
+                    <option>Filter by Status</option>
+                    <option>Available</option>
+                    <option>Fully Issued</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="bg-base-bg rounded-2xl p-6 shadow-neumorphic-inset flex-1 overflow-x-auto">
+            <div class="overflow-x-auto h-full" >
+                <div id="books-table" class="flex flex-col h-full overflow-x-auto">
+                    {% include 'library/admin/partials/booklist_table.html' %}
+                </div>
+            </div>
+        </section>
+    </main>
+
+{% endblock content %}

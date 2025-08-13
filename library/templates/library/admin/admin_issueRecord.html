@@ -1,0 +1,77 @@
+{% extends 'library/admin/admin_base.html' %}
+
+{% block content %}
+
+
+    <!-- Main Content Area -->
+    <main class="w-3/4 flex flex-col gap-6 overflow-y-auto pr-2 ">
+        <!-- Header with Title and View Records Button -->
+        <header class="bg-base-bg w-full rounded-2xl p-4 shadow-neumorphic flex justify-between items-center">
+            <h2 class="text-2xl font-bold text-primary-text text-soft-shadow">Issue a New Book</h2>
+            <a href="{% url 'library:adminIssueRecords' %}">
+                <button class="flex items-center gap-2 font-bold text-dark-element bg-active-element px-6 py-3 rounded-xl shadow-neumorphic hover:shadow-neumorphic-inset transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" /></svg>
+                    <span>View All Issue Records</span>
+                </button>
+            </a>    
+        </header>
+        
+        <!-- Main Form and Details Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            
+            <!-- Left Column: Issue Form -->
+            <form method="post" class="bg-base-bg rounded-2xl p-8 shadow-neumorphic-inset space-y-6">
+                {% csrf_token %}
+                <input type="checkbox" name="book_toggle" id="book-selected-toggle" />
+                <h3 class="text-xl font-bold text-dark-element text-center">Issue Details</h3>
+
+                <!-- Member Selection -->
+                <div>
+                    <label for="member" class="block text-sm font-bold text-primary-text mb-2">Select Member</label>
+                    {{issueForm.member}}
+                </div>
+
+                <!-- Book Selection -->
+                <div>
+                    <label for="book" class="block text-sm font-bold text-primary-text mb-2">Select Book</label>
+                    <!-- This label toggles the animation when a book is selected -->
+                    <select id="book" name="book" hx-post="{% url 'library:updateBookSerial' %}" hx-target='#selectSerialDiv' hx-trigger= 'change' hx-swap ='OuterHTML' class='w-full bg-base-bg rounded-lg shadow-neumorphic-inset px-4 py-3 text-primary-text focus:outline-none appearance-none'>
+                        <option value=""> Select Book </option>
+                        {% for book in books %}
+                            <option value="{{book.bookId}}"> {{book.book_name}} </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Serial Number -->
+                <div id="selectSerialDiv">
+                    <label for="select-serial" id="selectSerialLabel" class="block text-sm font-bold text-primary-text mb-2">Book Serial Number</label>
+                    
+                    {{issueForm.serial}}
+                    {{issueForm.serial.errors}}
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-4">
+                    <button type="submit" class="w-full py-4 rounded-full shadow-neumorphic bg-dark-element text-white font-bold text-lg hover:bg-primary-text active:shadow-neumorphic-inset transition-all duration-200">
+                        Confirm Issue
+                    </button>
+                </div>
+                
+            </form>
+
+            <!-- Right Column: Animated Book Details Card -->
+            
+                <!-- Hidden checkbox to control the animation state -->
+                
+
+                <!-- The card that will slide in -->
+                <div id="selected-book-details-card" hx-swap-oob="True">
+                    {% include 'library/admin/partials/message_box.html' %}
+                </div>
+            
+
+        </div>
+    </main>
+
+{% endblock content %}

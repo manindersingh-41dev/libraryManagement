@@ -1,0 +1,112 @@
+{% extends 'library/base.html' %}
+
+
+    {% block content %}
+
+        <!-- Header with Back Navigation  This is after content block-->
+        <header class="flex justify-between items-center">
+            <a href="{% url 'library:allBooks' %}" class="flex items-center gap-3 text-primary-text font-bold hover:text-dark-element">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Back to All Books
+            </a>
+        </header>
+        
+        <!-- Main Content: Book Details -->
+        <main>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                
+                <!-- Left Column: Book Cover -->
+                <div class="md:col-span-1 flex justify-center">
+                    <div class="bg-base-bg p-4 rounded-2xl shadow-neumorphic w-full max-w-xs">
+                        <img src="https://placehold.co/400x600/E6ECF5/6D83A3?text=Book+Cover" alt="Book cover of The Midnight Library" class="rounded-xl w-full h-auto object-cover">
+                    </div>
+                </div>
+
+                <!-- Right Column: Book Information -->
+                <div class="md:col-span-2 flex flex-col space-y-6 text-primary-text">
+                    <div>
+                        <h1 class="text-5xl font-bold text-dark-element text-soft-shadow">{{book.book_name}}</h1>
+                        <p class="text-2xl font-semibold mt-2">by {{book.AuthorId}} </p>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <h2 class="text-xl font-bold text-dark-element">Synopsis</h2>
+                        <p class="text-primary-text/90 leading-relaxed">
+                            {{book.synopsis}}
+                        </p>
+                    </div>
+
+                    <!-- Book Meta Details -->
+                    <div class="bg-base-bg p-4 rounded-xl shadow-neumorphic-inset">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                            <div>
+                                <span class="font-bold text-dark-element block">Genre</span>
+                                <span> {{book.genre}} </span>
+                            </div>
+                            <div>
+                                <span class="font-bold text-dark-element block">Published</span>
+                                <span>{{book.pub_year}}</span>
+                            </div>
+                            <div>
+                                <span class="font-bold text-dark-element block">Pages</span>
+                                <span> {{book.total_pages}} </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                        <!-- Availability and Actions -->
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center sm:justify-between gap-6 pt-4">
+                        <div>
+                            <span class="font-bold text-dark-element block">Status</span>
+                            <span class="text-lg font-bold text-success-text">Available</span>
+                        </div>
+                        {% if request.user.is_authenticated %}
+                            <div class="flex items-center gap-4">
+                                {% if is_in_wishlist %}
+                                    <!-- Button showing "Added to Wishlist" state -->
+                                    <div class="px-8 py-3 rounded-full shadow-neumorphic-inset text-success-text font-bold bg-base-bg border border-success-text/20 flex items-center gap-2 min-w-[180px] justify-center">
+                                        <!-- Success Icon -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                        Added to Wishlist
+                                    </div>
+                                {% else %}
+                                    <!-- Regular "Add to Wishlist" button -->
+                                    <a href="{% url 'library:addToWishlist' book.bookId%}" class="px-8 py-3 rounded-full shadow-neumorphic text-primary-text font-bold hover:shadow-neumorphic-inset transition-all duration-200 min-w-[180px] text-center">Add to Wishlist</a>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Error Messages Only (positioned below but doesn't affect button layout) -->
+                            {% if messages %}
+                                {% for message in messages %}
+                                    {% if message.tags == 'error' %}
+                                        <div class="mt-4">
+                                            <div class="bg-base-bg p-4 rounded-xl shadow-neumorphic-inset border-l-4 border-error-text animate-shake">
+                                                <div class="flex items-center gap-3">
+                                                    <!-- Error Icon -->
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-error-text flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                    </svg>
+                                                    <div class="flex-1">
+                                                        <p class="text-dark-element font-semibold text-sm">Error!</p>
+                                                        <p class="text-primary-text text-sm mt-1">{{ message }}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                {% endfor %}
+                            {% endif %}
+                        {% endif %}
+                    </div>
+
+                    
+                </div>
+            </div>
+        </main>
+    {% endblock content %}
+

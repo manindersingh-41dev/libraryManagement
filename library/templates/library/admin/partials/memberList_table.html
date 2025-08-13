@@ -1,0 +1,63 @@
+
+<div id="User-Type-Btn" hx-swap-oob="True" class="join shadow-neumorphic-sm rounded-lg">
+    <button name="current Users" id="current-Users" hx-post="{% url 'library:adminChangeUser' %}" hx-target="#members-table" hx-headers='{"X-CSRFToken":"{{csrf_token}}"}' class="join-item btn {% if current_user %} bg-active-element text-dark-element font-bold shadow-neumorphic-inset-sm pointer-events-none {% else %}bg-base-bg text-primary-text {% endif %}">Current Users</button>
+    <button name="old Users" id="old-Users" hx-post="{% url 'library:adminChangeUser' %}" hx-target="#members-table" hx-headers='{"X-CSRFToken": "{{csrf_token}}"}' class="join-item btn {% if current_user %} bg-base-bg text-primary-text {% else %} bg-active-element text-dark-element font-bold shadow-neumorphic-inset-sm pointer-events-none {% endif %}">Old Users</button>
+</div>
+
+
+
+{% if member_page %}
+    <table class="w-full text-left">
+        <thead class="text-dark-element">
+            <tr class="border-b-2 border-active-element">
+                <th class="p-4">MEMBER DETAILS</th>
+                <th class="p-4">MEMBER ID</th>
+                <th class="p-4">JOIN DATE</th>
+                <th class="p-4 text-center">STATUS</th>
+                <th class="p-4 text-center">ACTIONS</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Sample User Row 1 -->
+            {% for member in member_page %}
+                <tr class="hover:bg-active-element transition-colors duration-200">
+                    <td class="p-4">
+                        <div class="flex items-center gap-4">
+                            <img src="https://placehold.co/48x48/E0F2F1/004D40?text=JD" alt="User Avatar" class="rounded-full shadow-neumorphic-xsm">
+                            <div>
+                                <p class="font-bold text-primary-text"> {{member.member_name}} </p>
+                                <p class="text-sm text-primary-text/80"> {{member.user.email}} </p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="p-4 font-mono text-primary-text"> {{member.memberId}} </td>
+                    <td class="p-4 text-primary-text"> {{member.member_joinedOn}} </td>
+                    <td class="p-4 text-center"><div class="badge badge-success text-success-text bg-success-text/10 border-success-text/50 p-3 font-semibold">Active</div></td>
+                    <td class="p-4">
+                        <div class="flex justify-center gap-2">
+                            <button class="p-2 rounded-lg shadow-neumorphic-sm hover:shadow-neumorphic-inset-sm" title="Edit User"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-text" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L15.232 5.232z" /></svg></button>
+                            <button class="p-2 rounded-lg shadow-neumorphic-sm hover:shadow-neumorphic-inset-sm" title="View Fines"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-text" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v.01" /></svg></button>
+                            <button hx-post="{% url 'library:DeactivateMember' member.memberId %}" hx-target="#members-table" hx-headers='{"X-CSRFToken": "{{csrf_token}}"}' class="p-2 rounded-lg shadow-neumorphic-sm hover:shadow-neumorphic-inset-sm" title="Deactivate User"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-error-text" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" /></svg></button>
+                        </div>
+                    </td>
+                {% endfor %}
+            </tr>
+            
+        </tbody>
+    </table>
+    <!-- navigation -->
+    <div class="flex justify-between items-center mt-auto">
+        <p class="text-sm text-primary-text">Showing {{member_page.start_index}} to {{member_page.end_index}} of X members</p>
+        <div class="join shadow-neumorphic-sm rounded-lg">
+            {% if member_page.has_previous %}
+                <button id="pageNav" hx-target="#members-table" hx-swap="innerHTML" hx-post="{% url 'library:adminAllUsers'%}?page={{member_page.previous_page_number}}" hx-headers='{"X-CSRFToken": "{{csrf_token}}"}'  class="join-item btn bg-base-bg text-primary-text">«</button>
+            {% endif %}
+            <button class="join-item btn bg-base-bg text-primary-text">Page X</button>
+            <!-- <button class="join-item btn btn-disabled bg-base-bg text-primary-text">...</button> -->
+            {% if member_page.has_next %}
+            <button id="pageNav" hx-target="#members-table" hx-swap="innerHTML" hx-post="{% url 'library:adminAllUsers'%}?page={{member_page.next_page_number}}" hx-headers='{"X-CSRFToken": "{{csrf_token}}"}'  class="join-item btn bg-base-bg text-primary-text">»</button>
+            {% endif %}
+        </div>
+    </div>
+{% endif %}
+

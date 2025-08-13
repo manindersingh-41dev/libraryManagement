@@ -1,0 +1,82 @@
+{% extends 'library/base.html' %}
+
+
+{% block content %}
+
+
+<!-- Header -->
+        <header class="text-center">
+            <h1 class="text-5xl font-bold text-primary-text text-soft-shadow">Fine Details</h1>
+            <p class="text-primary-text mt-2 text-lg">An overview of your account's fine history and pending dues.</p>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="space-y-12">
+            <!-- Pending Fine Summary -->
+            <section class="flex flex-col sm:flex-row justify-center items-center gap-8">
+                <div class="bg-error-bg rounded-2xl p-8 shadow-neumorphic text-center">
+                    <h2 class="text-2xl font-bold text-error-text">Total Pending Fine</h2>
+                    <p class="text-6xl font-extrabold text-dark-element mt-2">Rs {{pending_fines}} </p>
+                </div>
+                <button class="px-12 py-5 rounded-full shadow-neumorphic-inset bg-active-element text-dark-element font-bold text-xl hover:shadow-neumorphic">
+                    Pay Now
+                </button>
+            </section>
+
+            <!-- Fine History Table -->
+            <section>
+                 <h2 class="text-3xl font-bold text-dark-element mb-6">Fine History</h2>
+                 <div class="bg-base-bg rounded-2xl shadow-neumorphic-inset p-4 sm:p-6">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <!-- Table Head -->
+                            <thead class="text-primary-text font-bold text-lg">
+                                <tr>
+                                    <th class="p-4">Book Title</th>
+                                    <th class="p-4">Overdue Days</th>
+                                    <th class="p-4">Fine per Day</th>
+                                    <th class="p-4">Fine Amount</th>
+                                    <th class="p-4 text-center">Status</th>
+                                </tr>
+                            </thead>
+                            <!-- Table Body -->
+                            <tbody class="text-primary-text font-medium">
+                                <!-- Row 1: Pending Fine -->
+                                 {% for record in fineRecords %}
+                                <tr class="bg-table-stripe">
+                                    <td class="p-4 rounded-l-xl"> {{record.SerialedBook.book.book_name}} </td>
+                                    <td class="p-4">{{ record.overdue_days }} Days</td>
+                                    <td class="p-4">Rs {{ record.fine_per_day|default:"0.25" }}</td>
+                                    <td class="p-4 font-bold">Rs {{ record.Amount|default:"0" }}</td>
+                                    <td class="p-4 rounded-r-xl text-center font-bold text-error-text">Pending</td>
+                                </tr>
+                                <!-- Spacer Row -->
+                                <tr><td class="h-2"></td></tr>
+                                <!-- Row 2: Another Pending Fine -->
+                                 {% endfor %}
+                                <tr class="bg-base-bg">
+                                    <td class="p-4 rounded-l-xl">Dune</td>
+                                    <td class="p-4">12 Days</td>
+                                    <td class="p-4">$0.25</td>
+                                    <td class="p-4 font-bold">$3.00</td>
+                                    <td class="p-4 rounded-r-xl text-center font-bold text-error-text">Pending</td>
+                                </tr>
+                                 <!-- Spacer Row -->
+                                <tr><td class="h-2"></td></tr>
+                                <!-- Row 3: Paid Fine -->
+                                <tr class="bg-table-stripe opacity-60">
+                                    <td class="p-4 rounded-l-xl">The Lincoln Highway</td>
+                                    <td class="p-4">5 Days</td>
+                                    <td class="p-4">$0.25</td>
+                                    <td class="p-4">$1.25</td>
+                                    <td class="p-4 rounded-r-xl text-center font-bold text-green-600">Paid</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+
+{% endblock content %}

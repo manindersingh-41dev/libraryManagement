@@ -1,0 +1,20 @@
+<div id="Author-Section" hx-swap-oob="true" class="space-y-4 pt-2">
+    <label for="AuthorId" class="block text-sm font-bold text-primary-text">Author</label>
+    <div class="flex items-center gap-4" >
+        
+        {{form.AuthorId}}
+        
+        <!-- This label now toggles the checkbox -->
+        <label hx-trigger="click" hx-post="{% url 'library:toggleAuthor' %}" hx-target="#author_form_div" hx-swap="outerHTML" for="author-toggle" name="addAuthorForm" class="cursor-pointer flex-shrink-0 flex items-center gap-2 font-bold text-white bg-dark-element px-4 py-3 rounded-lg shadow-neumorphic hover:bg-primary-text transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+            </svg>
+            <span>New</span>
+        </label>
+    </div>
+</div>
+
+<div id="author_form_div">
+
+
+</div>

@@ -1,0 +1,14 @@
+        <!-- Main Content Area -->
+        <main class="w-3/4 flex flex-col gap-6 overflow-y-auto pr-2 rounded-2xl">
+            <!-- Header with Search -->
+            <header class="bg-base-bg w-full rounded-2xl p-4 shadow-neumorphic flex justify-between items-center">
+                <h2 class="text-2xl font-bold text-primary-text">Dashboard Overview</h2>
+                {% include 'library/admin/admin_searchbar.html' with placeholder_t="Search anything..." name="searchAnything" target="content" id="dashboard"%}
+            </header>
+            
+            <div id="content" class="flex flex-col gap-6">
+                <!-- Stats -->
+               {% include 'library/admin/partials/home_content_stats.html' %}
+            
+            </div>
+        </main>

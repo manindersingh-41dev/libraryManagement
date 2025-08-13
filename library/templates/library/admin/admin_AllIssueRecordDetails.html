@@ -1,0 +1,68 @@
+{% extends 'library/admin/admin_base.html' %}
+
+{% block content %}
+
+    <!-- Main Content Area -->
+    <main class="w-3/4 flex flex-col gap-6 overflow-y-auto pr-2">
+        {% csrf_token %}
+        <!-- Header with Title -->
+        <header class="bg-base-bg w-full rounded-2xl p-4 shadow-neumorphic flex justify-between items-center">
+            <h2 class="text-2xl font-bold text-primary-text text-soft-shadow">Book Issue Records</h2>
+        </header>
+        
+        <!-- Filter Toggles and Search -->
+        <section class="bg-base-bg w-full rounded-2xl p-4 shadow-neumorphic-inset flex flex-col md:flex-row justify-between items-center gap-4">
+            <!-- Toggles -->
+            <div id="issueRecordType-toggle" hx-swap-oob="'True" class="join shadow-neumorphic-sm rounded-lg">
+                <button hx-post="{% url 'library:adminIssueRecords' %}" hx-target="#issueRecord-table" hx-swap="outerHTML" hx-headers='{"X-CSRFToken":"{{csrf_token}}"}' id="all-records" name="All Records" class="join-item btn bg-active-element text-dark-element font-bold shadow-neumorphic-inset-sm">All Records</button>
+                <button hx-post="{% url 'library:adminIssueRecords' %}" hx-target="#issueRecord-table" hx-swap="outerHTML" hx-headers='{"X-CSRFToken":"{{csrf_token}}"}' id="current-records" name="Currently Issued" class="join-item btn bg-base-bg text-primary-text">Currently Issued</button>
+                <button hx-post="{% url 'library:adminIssueRecords' %}" hx-target="#issueRecord-table" hx-swap="outerHTML" hx-headers='{"X-CSRFToken":"{{csrf_token}}"}' id="old-records" name="Old Records" class="join-item btn bg-base-bg text-primary-text">Returned</button>
+            </div>
+            <!-- Search Bar -->
+            <div class="w-full md:w-1/2 bg-base-bg rounded-full shadow-neumorphic-inset flex items-center px-6 py-2">
+                <input type="text" placeholder="Search by book, member, or serial..." class="w-full bg-transparent text-primary-text placeholder-primary-text/50 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary-text" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+            </div>
+        </section>
+
+        <!-- Records Table -->
+        <section class="bg-base-bg rounded-2xl p-6 shadow-neumorphic-inset flex-1">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="text-dark-element">
+                        <tr class="border-b-2 border-active-element">
+                            <th class="p-4">BOOK & MEMBER</th>
+                            <th class="p-4">SERIAL NO.</th>
+                            <th class="p-4">ISSUE DATE</th>
+                            <th class="p-4">DUE DATE</th>
+                            <th class="p-4">RETURN DATE</th>
+                            <th class="p-4 text-center">STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="issueRecord-table">
+                        <!-- Sample Row 1: Overdue -->
+                        {% if issueRecordsPage %}
+                            {% for record in issueRecordsPage %}
+                                <tr class="hover:bg-active-element transition-colors duration-200 border-l-4 border-transparent hover:border-primary-text">
+                                    <td class="p-4">
+                                        <div >
+                                            <p class="font-bold text-primary-text"> {{ record.serial.book }} </p>
+                                            <p class="text-sm text-primary-text/100">Issued to: <span class="font-semibold"> {{record.member}} </span></p>
+                                        </div>
+                                    </td>
+                                    <td class="p-4 font-mono text-primary-text"> {{record.serial}} </td>
+                                    <td class="p-4 text-primary-text"> {{record.issueDate}} </td>
+                                    <td class="p-4 text-primary-text"> {{ record.returningDate }} </td>
+                                    <td class="p-4 text-primary-text/60 font-semibold italic">{% if record.returnedDate %} {{record.returnedDate}} {% else %} Not Returned {% endif %} </td>
+                                    <td class="p-4 text-center"><div class="{{record.status_label_class}}"> {{record.status_label}} </div></td>
+                                </tr>
+                            {% endfor %}
+                        {% endif %}
+                        
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+{% endblock content %}

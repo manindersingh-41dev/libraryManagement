@@ -1,0 +1,28 @@
+<script>
+tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'base-bg': '#E6ECF5',
+              'primary-text': '#6D83A3',
+              'shadow-dark': '#B6BCC4',
+              'shadow-light': '#FFFFFF',
+              'dark-element': '#4D5B6F',
+              'active-element': '#C9D3E2',
+              'table-stripe': '#DCE3EE',
+            },
+            boxShadow: {
+              'neumorphic': '8px 8px 16px #b6bcc4, -8px -8px 16px #ffffff',
+              'neumorphic-inset': 'inset 8px 8px 16px #b6bcc4, inset -8px -8px 16px #ffffff',
+              'neumorphic-sm': '4px 4px 8px #b6bcc4, -4px -4px 8px #ffffff',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        /* Custom style for the subtle text shadow */
+        .text-soft-shadow {
+            text-shadow: 1px 1px 2px #b6bcc490;
+        }
+    </style>

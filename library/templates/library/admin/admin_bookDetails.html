@@ -1,0 +1,130 @@
+{% extends 'library/admin/admin_base.html' %}
+
+{% block content %}
+
+    
+
+    <!-- Main Content Area -->
+    <main class="w-3/4 flex flex-col gap-6 pr-2 rounded-2xl">
+        <!-- Header with Back Navigation and Title -->
+        <header class="flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3 text-primary-text font-bold hover:text-dark-element transition-all">
+                <div class="p-3 rounded-lg shadow-neumorphic hover:shadow-neumorphic-inset">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                </div>
+                <span class="text-lg">Back to All Books</span>
+            </a>
+        </header>
+        
+        <!-- Main Details Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 overflow-y-auto rounded-2xl">
+            <!-- Left Column: Cover, Core Info, and Actions -->
+            <div class="lg:col-span-1 flex flex-col gap-6">
+                <!-- Book Cover -->
+                <div class="bg-base-bg rounded-2xl p-4 shadow-neumorphic">
+                    <img src="https://placehold.co/400x600/E0F2F1/004D40?text=Book+Cover" alt="Book Cover" class="rounded-xl w-full h-auto object-cover shadow-neumorphic-inset">
+                </div>
+                <!-- Action Buttons -->
+                <div class="flex gap-4">
+                    <button class="w-full flex items-center justify-center gap-2 font-bold text-white bg-dark-element px-6 py-4 rounded-xl shadow-neumorphic hover:bg-primary-text transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L15.232 5.232z" /></svg>
+                        <span>Edit Details</span>
+                    </button>
+                     <button class="p-4 rounded-lg shadow-neumorphic bg-base-bg hover:shadow-neumorphic-inset">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-error-text" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                    </button>
+                </div>
+                {% if messages %}
+                <div>
+                    {% for message in messages %}
+                    {{message}}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Right Column: Detailed Info -->
+            <div class="lg:col-span-2 flex flex-col gap-6">
+                <!-- Title and Author -->
+                <section class="bg-base-bg rounded-2xl p-6 shadow-neumorphic-inset">
+                    <h1 class="text-4xl font-bold text-dark-element text-soft-shadow"> {{book.book_name}} </h1>
+                    <p class="text-xl text-primary-text mt-1">by {{book.AuthorId}} </p>
+                    <div class="mt-4 flex gap-2">
+                        <div class="badge badge-outline border-primary-text text-primary-text p-3"> {{book.genre}} </div>
+                        
+                    </div>
+                </section>
+
+                <!-- Inventory Management -->
+                <section class="bg-base-bg rounded-2xl p-6 shadow-neumorphic">
+                    <h2 class="text-2xl font-bold text-primary-text mb-4">Inventory</h2>
+                    <div class="flex flex-col md:flex-row gap-6 items-center">
+                        <div class="text-center">
+                            <p class="text-5xl font-extrabold text-dark-element"> {{book.noOfCopies}} </p>
+                            <p class="text-primary-text font-semibold">Copies</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-5xl font-extrabold text-success-text"> {{book.copiesAvailable}} </p>
+                            <p class="text-primary-text font-semibold">Available</p>
+                        </div>
+                        <form action="{% url 'library:adminUpdateBookStock' book.bookId%}" method="POST">
+                            
+                            {% csrf_token %}
+                            <div class="flex-1 ml-auto">
+                                <label for="update-stock" class="block text-sm font-bold text-primary-text mb-2">Update Stock Level</label>
+                                <div class="flex gap-2">
+                                    <input type="number" name="update_stock" id="update-stock" value="{{book.noOfCopies}}" class="w-full bg-base-bg rounded-lg shadow-neumorphic-inset px-4 py-3 text-primary-text placeholder-primary-text/50 focus:outline-none">
+                                    <button type="submit" class="font-bold text-white bg-dark-element px-6 py-3 rounded-lg shadow-neumorphic hover:bg-primary-text transition-all">Update</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Description -->
+                 <section class="bg-base-bg rounded-2xl p-6 shadow-neumorphic-inset">
+                    <h2 class="text-2xl font-bold text-primary-text mb-2">Description</h2>
+                    <p class="text-primary-text/90">
+                        {{book.synopsis}}
+                    </p>
+                </section>
+
+                <!-- Current Issue Status -->
+                <section class="bg-base-bg rounded-2xl p-6 shadow-neumorphic">
+                    <h2 class="text-2xl font-bold text-primary-text mb-4">Current Issue Status (2 copies)</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="text-dark-element">
+                                <tr class="border-b-2 border-active-element">
+                                    <th class="p-3">MEMBER NAME</th>
+                                    <th class="p-3">ISSUE DATE</th>
+                                    <th class="p-3">DUE DATE</th>
+                                    <th class="p-3 text-center">OVERDUE BY</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Sample Issued Row 1 -->
+                                <tr class="hover:bg-active-element transition-colors duration-200">
+                                    <td class="p-3 font-semibold text-primary-text">John Doe</td>
+                                    <td class="p-3 text-primary-text">2024-05-10</td>
+                                    <td class="p-3 text-primary-text">2024-05-24</td>
+                                    <td class="p-3 text-center text-primary-text">-</td>
+                                </tr>
+                                <!-- Sample Issued Row 2 (Overdue) -->
+                                <tr class="bg-table-stripe hover:bg-active-element transition-colors duration-200">
+                                    <td class="p-3 font-semibold text-primary-text">Jane Smith</td>
+                                    <td class="p-3 text-primary-text">2024-04-20</td>
+                                    <td class="p-3 text-primary-text">2024-05-04</td>
+                                    <td class="p-3 text-center font-bold text-overdue-text">12 Days</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+{% endblock content %}

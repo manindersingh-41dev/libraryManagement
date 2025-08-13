@@ -1,0 +1,27 @@
+<tbody id="issueRecord-table">
+    {% if issueRecordsPage %}
+        {% for record in issueRecordsPage %}
+            <tr class="hover:bg-active-element transition-colors duration-200 border-l-4 border-transparent hover:border-primary-text">
+                <td class="p-4">
+                    <div >
+                        <p class="font-bold text-primary-text"> {{ record.serial.book }} </p>
+                        <p class="text-sm text-primary-text/100">Issued to: <span class="font-semibold"> {{record.member}} </span></p>
+                    </div>
+                </td>
+                <td class="p-4 font-mono text-primary-text"> {{record.serial}} </td>
+                <td class="p-4 text-primary-text"> {{record.issueDate}} </td>
+                <td class="p-4 text-primary-text"> {{ record.returningDate }} </td>
+                <td class="p-4 text-primary-text/60 font-semibold italic">{% if record.returnedDate %} {{record.returnedDate}} {% else %} Not Returned {% endif %} </td>
+                <td class="p-4 text-center"><div class="{{record.status_label_class}}"> {{record.status_label}} </div></td>
+            </tr>
+        {% endfor %}
+    {% endif %}
+    
+</tbody>
+
+
+<div id="issueRecordType-toggle" hx-swap-oob="'True" class="join shadow-neumorphic-sm rounded-lg">
+    <button hx-post="{% url 'library:adminIssueRecords' %}" hx-target="#issueRecord-table" hx-swap="outerHTML" hx-headers='{"X-CSRFToken":"{{csrf_token}}"}' id="all-records" name="All Records" class="join-item btn {% if activate == 'all' %} bg-active-element text-dark-element font-bold shadow-neumorphic-inset-sm {% else %} bg-base-bg text-primary-text {% endif %}">All Records</button>
+    <button hx-post="{% url 'library:adminIssueRecords' %}" hx-target="#issueRecord-table" hx-swap="outerHTML" hx-headers='{"X-CSRFToken":"{{csrf_token}}"}' id="current-records" name="Currently Issued" class="join-item btn {% if activate == 'current' %} bg-active-element text-dark-element font-bold shadow-neumorphic-inset-sm {% else %} bg-base-bg text-primary-text {% endif %}">Currently Issued</button>
+    <button hx-post="{% url 'library:adminIssueRecords' %}" hx-target="#issueRecord-table" hx-swap="outerHTML" hx-headers='{"X-CSRFToken":"{{csrf_token}}"}' id="old-records" name="Old Records" class="join-item btn {% if activate == 'old' %} bg-active-element text-dark-element font-bold shadow-neumorphic-inset-sm {% else %} bg-base-bg text-primary-text {% endif %}">Returned</button>
+</div>

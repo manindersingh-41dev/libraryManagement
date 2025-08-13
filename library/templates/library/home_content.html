@@ -1,0 +1,44 @@
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="bg-active-element rounded-2xl shadow-neumorphic flex flex-col items-center justify-center p-6 text-center text-dark-element/70 h-80">
+       <h3 class="text-6xl font-extrabold tracking-widest">LOIN</h3>
+       <p class="tracking-[0.5em] text-sm">LIBRORI</p>
+       <div class="w-20 h-1 bg-dark-element/70 my-4"></div>
+       <p class="tracking-[0.2em] font-semibold">LIBRARY</p>
+    </div>
+
+    <div class="md:col-span-2 space-y-4">
+        <div class="flex justify-between items-center text-primary-text">
+            <div class="flex items-end gap-1"><div class="w-4 h-12 bg-active-element rounded-t-md shadow-neumorphic-inset"></div><div class="w-4 h-16 bg-active-element rounded-t-md shadow-neumorphic-inset"></div><div class="w-4 h-10 bg-active-element rounded-t-md shadow-neumorphic-inset"></div></div>
+            <div class="flex items-end gap-1"><div class="w-4 h-16 bg-active-element rounded-t-md shadow-neumorphic-inset"></div><div class="w-4 h-12 bg-active-element rounded-t-md shadow-neumorphic-inset"></div></div>
+            <!-- <div class="p-4 bg-active-element rounded-2xl shadow-neumorphic"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.9a2 2 0 0 1-1.69-.9l-.81-1.2a2 2 0 0 0-1.67-.9H8.08a2 2 0 0 0-1.67.9l-.81 1.2A2 2 0 0 1 3.9 6H2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"></path><circle cx="12" cy="13" r="3"></circle></svg></div>
+            <div class="p-4 bg-active-element rounded-2xl shadow-neumorphic"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div> -->
+            <div class="flex items-end gap-1"><div class="w-4 h-12 bg-active-element rounded-t-md shadow-neumorphic-inset"></div><div class="w-4 h-16 bg-active-element rounded-t-md shadow-neumorphic-inset"></div><div class="w-4 h-10 bg-active-element rounded-t-md shadow-neumorphic-inset"></div></div>
+            <div class="flex items-end gap-1"><div class="w-4 h-16 bg-active-element rounded-t-md shadow-neumorphic-inset"></div><div class="w-4 h-10 bg-active-element rounded-t-md shadow-neumorphic-inset"></div><div class="w-4 h-12 bg-active-element rounded-t-md shadow-neumorphic-inset"></div></div>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-4 pt-4">
+            <div>
+                <a href="{% url 'library:accountDetails' %}">
+                    <div class="flex justify-between items-center rounded-full shadow-neumorphic-inset p-3 text-primary-text font-semibold"><span>My Account</span><div class="w-4 h-4 rounded-full bg-active-element shadow-neumorphic-sm"></div></div>
+                </a>
+                <a href="{% url 'library:borrowed' %}"> 
+                    <div class="flex justify-between items-center rounded-full shadow-neumorphic-inset p-3 mt-2 text-primary-text font-semibold"><span>My Borrowed</span><div class="w-4 h-4 rounded-full bg-active-element shadow-neumorphic-sm"></div></div>
+                </a>
+            </div>
+             <div>
+                <a href="{%url 'library:wishlist'%}">
+                    <div class="flex justify-between items-center rounded-full shadow-neumorphic-inset p-3 text-primary-text font-semibold"><span>My Wishlist</span><div class="w-6 h-6 rounded-full bg-active-element shadow-neumorphic-sm"></div></div>
+                </a>
+                <a href="{% url 'library:contact' %}">
+                    <div class="flex justify-between items-center rounded-full shadow-neumorphic-inset p-3 mt-2 text-primary-text font-semibold"><span>Get in touch</span><div class="w-6 h-6 rounded-full bg-active-element shadow-neumorphic-sm"></div></div>
+                </a>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-4 pt-4 w-full">
+            <a href="{% url 'library:allBooks' %}" class="w-full">
+                <button class="bg-base-bg shadow-neumorphic rounded-xl p-4 text-primary-text font-bold w-full">All<br/>Books</button>
+            </a>
+        </div>
+    </div>
+</div>

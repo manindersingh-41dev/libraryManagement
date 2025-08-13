@@ -1,0 +1,67 @@
+{% extends 'library/base.html' %}
+
+{% block content %}
+
+      <!-- Header -->
+        <header class="text-center">
+            <h1 class="text-5xl font-bold text-primary-text text-soft-shadow">Get In Touch</h1>
+            <p class="text-primary-text mt-2 text-lg">We're here to help and answer any question you might have.</p>
+        </header>
+        
+        <main class="grid grid-cols-1 lg:grid-cols-5 gap-12">
+            <!-- Left Column: Contact Form -->
+            <div class="lg:col-span-3">
+                <div class="bg-base-bg rounded-2xl p-8 shadow-neumorphic-inset h-full">
+                    <h2 class="text-3xl font-bold text-dark-element mb-6">Send us a Message</h2>
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-bold text-primary-text mb-2">Your Name</label>
+                            <input type="text" id="name" placeholder="Enter your full name" class="w-full bg-base-bg rounded-full shadow-neumorphic-inset px-6 py-3 text-primary-text placeholder-primary-text/50 focus:outline-none">
+                        </div>
+                         <div>
+                            <label for="email" class="block text-sm font-bold text-primary-text mb-2">Your Email</label>
+                            <input type="email" id="email" placeholder="you@example.com" class="w-full bg-base-bg rounded-full shadow-neumorphic-inset px-6 py-3 text-primary-text placeholder-primary-text/50 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-bold text-primary-text mb-2">Subject</label>
+                            <input type="text" id="subject" placeholder="What is your message about?" class="w-full bg-base-bg rounded-full shadow-neumorphic-inset px-6 py-3 text-primary-text placeholder-primary-text/50 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-bold text-primary-text mb-2">Message</label>
+                            <textarea id="message" rows="6" placeholder="Write your message here..." class="w-full bg-base-bg rounded-2xl shadow-neumorphic-inset p-6 text-primary-text placeholder-primary-text/50 focus:outline-none"></textarea>
+                        </div>
+                        <div class="flex justify-end pt-2">
+                             <button type="submit" class="px-10 py-4 rounded-full shadow-neumorphic text-dark-element font-bold bg-active-element hover:shadow-neumorphic-inset">
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: Contact Info -->
+            <div class="lg:col-span-2 space-y-8">
+                <div class="bg-base-bg rounded-2xl p-6 shadow-neumorphic">
+                    <h3 class="text-2xl font-bold text-dark-element mb-4">Contact Information</h3>
+                    <div class="space-y-4 text-primary-text font-semibold">
+                        <p class="flex items-start gap-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-dark-element mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                            <span>123 Knowledge Avenue,<br>Booksville, BK 12345</span>
+                        </p>
+                        <p class="flex items-center gap-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-dark-element" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                            <span>(123) 456-7890</span>
+                        </p>
+                        <p class="flex items-center gap-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-dark-element" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                            <span>support@digitallibrary.com</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-base-bg rounded-2xl p-4 shadow-neumorphic">
+                     <img src="https://placehold.co/600x400/E6ECF5/6D83A3?text=Library+Location+Map" alt="Map showing library location" class="rounded-xl w-full h-full object-cover">
+                </div>
+            </div>
+        </main>
+
+{% endblock content %}

@@ -1,0 +1,110 @@
+  
+
+    <main class="space-y-8 w-3/4 overflow-y-auto">
+        <!-- Search Bar (for new searches) -->
+        
+
+        <div class="text-center mb-8">
+        <!-- The search query can be dynamically inserted from your Django view -->
+        <h1 class="text-4xl font-bold text-primary-text text-soft-shadow">Search Results for "<span class="text-dark-element"> {{query}} </span>"</h1>
+        </div>
+        <!-- Book Results Section -->
+        {% if books or members or authors %}
+            {% if books %}
+                <section id="book-results">
+                    <h2 class="text-2xl font-bold text-dark-element mb-6 text-soft-shadow flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                        Book Results
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Sample Book Card 1 -->
+                        {% for book in books %}
+                            <div class="bg-base-bg rounded-2xl p-6 shadow-neumorphic flex flex-col items-center text-center group">
+                                <div class="relative mb-4">
+                                    <img src="https://placehold.co/150x220/E0F2F1/004D40?text=Dune" alt="Book Cover" class="rounded-lg shadow-neumorphic-sm w-40 h-56 object-cover">
+                                    {% if book.copiesAvailable > 1 %}
+                                        <div class="absolute top-2 right-2 badge badge-success text-success-text bg-success-text/10 border-success-text/50 p-2 text-xs font-semibold">Available</div>
+                                    {% else %}
+                                        <div class="absolute top-2 right-2 badge badge-warning text-error-text bg-error-text/10 border-error-text/50 p-2 text-xs font-semibold">Issued</div>
+                                    {% endif %}
+                                </div>
+                                <h3 class="font-bold text-primary-text text-lg"> {{book.book_name}} </h3>
+                                <p class="text-sm text-primary-text/80 mb-4"> {{book.AuthorId}} </p>
+                                
+                                <a href="#bookDetail" class="w-full mt-auto bg-base-bg rounded-full shadow-neumorphic py-3 text-dark-element font-bold hover:shadow-neumorphic-inset transition-all">
+                                    View Details
+                                </a>
+                            </div>
+                        {% endfor %}
+                        
+                    </div>
+                </section>
+            {% endif %}
+
+            <!-- Author Results Section -->
+            {% if authors %}
+                <section id="author-results">
+                    <h2 class="text-2xl font-bold text-dark-element mb-6 text-soft-shadow flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                        Author Results
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Sample Author Card -->
+                        {% for author in authors %}
+                            <div class="bg-base-bg rounded-2xl p-6 shadow-neumorphic flex items-center gap-6">
+                                <div class="bg-base-bg p-2 rounded-full shadow-neumorphic">
+                                    <img src="https://placehold.co/80x80/E0F2F1/004D40?text=FH" alt="Author" class="rounded-full shadow-neumorphic-inset w-20 h-20 object-cover">
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-xl font-bold text-primary-text"> {{author.author_name}} </h3>
+                                    
+                                    <div class="mt-3 text-xs font-semibold text-dark-element p-2 bg-active-element rounded-lg shadow-neumorphic-inset-sm inline-block">
+                                        {{author.numBooks}} Book{% if author.numBooks > 1 %}s{%endif%} in Library
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endif %}
+
+            {% if members %}
+
+                <section id="member-results">
+                    <h2 class="text-2xl font-bold text-dark-element mb-6 text-soft-shadow flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                        Member Results
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Sample Author Card -->
+                        {% for member in members %}
+                            <div class="bg-base-bg rounded-2xl p-6 shadow-neumorphic flex items-center gap-6">
+                                <div class="bg-base-bg p-2 rounded-full shadow-neumorphic">
+                                    <img src="https://placehold.co/80x80/E0F2F1/004D40?text=FH" alt="Author" class="rounded-full shadow-neumorphic-inset w-20 h-20 object-cover">
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-xl font-bold text-primary-text"> {{member.member_name}} </h3>
+                                    
+                                    <div class="mt-3 text-xs font-semibold text-dark-element p-2 bg-active-element rounded-lg shadow-neumorphic-inset-sm inline-block">
+                                        {{member.memberId}}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </section>
+
+            {% endif %}
+        {% else %}
+        <!-- No Results Message (to be shown if no results are found at all) -->
+        <!-- You can use Django's {if} tags to conditionally display this block -->
+        <section id="no-results">
+            <div class="bg-base-bg rounded-2xl p-12 shadow-neumorphic-inset text-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-primary-text/50 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <h2 class="text-2xl font-bold text-primary-text">No Results Found</h2>
+                <p class="text-primary-text/80 mt-2">We couldn't find anything matching your search. <br>Please try again with different keywords.</p>
+            </div>
+        </section>
+        {% endif %}
+    </main>
+

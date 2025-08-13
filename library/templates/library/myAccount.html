@@ -1,0 +1,252 @@
+{% extends 'library/base.html' %}
+
+{% block content %}
+    <!-- Header -->
+    <header class="text-center mb-8">
+        <h1 class="text-5xl font-bold text-primary-text text-soft-shadow">My Account</h1>
+        <p class="text-primary-text mt-2 text-lg">Manage your account details and view your library activity.</p>
+    </header>
+
+    <main class="space-y-8">
+        <!-- Profile Section -->
+        <section class="bg-base-bg rounded-3xl p-8 shadow-neumorphic">
+            <h2 class="text-3xl font-bold text-primary-text mb-6 text-center">Profile Information</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                <!-- Left Column: Profile Picture -->
+                <div class="md:col-span-1 flex flex-col items-center gap-4">
+                    <label class="block text-lg font-bold text-primary-text mb-2">Profile Picture</label>
+                    <div class="bg-base-bg p-4 rounded-full shadow-neumorphic">
+                        <div class="w-40 h-40 rounded-full bg-base-bg shadow-neumorphic-inset flex items-center justify-center">
+                            <img id="profile-picture" src="https://placehold.co/160x160/E6ECF5/6D83A3?text=Profile" alt="Profile picture" class="rounded-full w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <button type="button" class="px-6 py-2 rounded-full shadow-neumorphic text-primary-text font-bold hover:shadow-neumorphic-inset transition-all duration-200">
+                        Change Picture
+                    </button>
+                </div>
+                
+                <!-- Right Column: User Details -->
+                <div class="md:col-span-2 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-primary-text mb-2">Full Name</label>
+                            <p class="bg-base-bg p-4 rounded-2xl shadow-neumorphic-inset text-primary-text">{{ user.member.member_name|default:user.username }}</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-primary-text mb-2">Member ID</label>
+                            <p class="bg-base-bg p-4 rounded-2xl shadow-neumorphic-inset text-primary-text font-mono">{{ user.member.memberId }}</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-primary-text mb-2">Email</label>
+                            <p class="bg-base-bg p-4 rounded-2xl shadow-neumorphic-inset text-primary-text">{{ user.email }}</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-primary-text mb-2">Contact Number</label>
+                            <p class="bg-base-bg p-4 rounded-2xl shadow-neumorphic-inset text-primary-text">{{ user.member.member_contact|default:'Not provided' }}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-primary-text mb-2">Address</label>
+                        <p class="bg-base-bg p-4 rounded-2xl shadow-neumorphic-inset text-primary-text">{{ user.member.member_address|default:'Not provided' }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-primary-text mb-2">Preferred Contact Method</label>
+                        <div class="bg-base-bg p-4 rounded-2xl shadow-neumorphic-inset">
+                            <select class="bg-transparent text-primary-text w-full focus:outline-none">
+                                <option>Email</option>
+                                <option>Phone</option>
+                                <option>SMS</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Membership Status Section -->
+        <section class="bg-base-bg rounded-3xl p-8 shadow-neumorphic">
+            <h2 class="text-3xl font-bold text-primary-text mb-6 text-center">Membership Status</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-base-bg rounded-2xl p-6 shadow-neumorphic-inset text-center">
+                    <div class="text-3xl font-bold text-success-text mb-2">Active</div>
+                    <div class="text-primary-text font-semibold">Membership Status</div>
+                </div>
+                <div class="bg-base-bg rounded-2xl p-6 shadow-neumorphic-inset text-center">
+                    <div class="text-3xl font-bold text-primary-text mb-2">Dec 31, 2024</div>
+                    <div class="text-primary-text font-semibold">Valid Until</div>
+                </div>
+                <div class="bg-base-bg rounded-2xl p-6 shadow-neumorphic-inset text-center">
+                    <div class="text-3xl font-bold text-primary-text mb-2">{{ user.date_joined|date:'M d, Y' }}</div>
+                    <div class="text-primary-text font-semibold">Member Since</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Borrowing Statistics Section -->
+        <section class="bg-base-bg rounded-3xl p-8 shadow-neumorphic">
+            <h2 class="text-3xl font-bold text-primary-text mb-6 text-center">Borrowing History</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-base-bg rounded-2xl p-6 shadow-neumorphic-inset text-center">
+                    <div class="text-3xl font-bold text-primary-text mb-2">{{ total_borrowed|default:0 }}</div>
+                    <div class="text-primary-text font-semibold">Total Borrowed</div>
+                </div>
+                <div class="bg-base-bg rounded-2xl p-6 shadow-neumorphic-inset text-center">
+                    <div class="text-3xl font-bold text-success-text mb-2">{{ total_returned|default:0 }}</div>
+                    <div class="text-primary-text font-semibold">Books Returned</div>
+                </div>
+                <div class="bg-base-bg rounded-2xl p-6 shadow-neumorphic-inset text-center">
+                    <div class="text-3xl font-bold text-error-text mb-2">{{ currently_borrowed|default:0 }}</div>
+                    <div class="text-primary-text font-semibold">Currently Borrowed</div>
+                </div>
+                <div class="bg-base-bg rounded-2xl p-6 shadow-neumorphic-inset text-center">
+                    <div class="text-3xl font-bold text-primary-text mb-2">{{ overdue_count|default:0 }}</div>
+                    <div class="text-primary-text font-semibold">Overdue Books</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Financial Information Section -->
+        <section class="bg-base-bg rounded-3xl p-8 shadow-neumorphic">
+            <h2 class="text-3xl font-bold text-primary-text mb-6 text-center">Financial Information</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-base-bg rounded-2xl p-6 shadow-neumorphic-inset text-center">
+                    <div class="text-3xl font-bold {% if pending_fines > 0 %}text-error-text{% else %}text-success-text{% endif %} mb-2">
+                        ${{ pending_fines|default:0 }}
+                    </div>
+                    <div class="text-primary-text font-semibold">Pending Fines</div>
+                    {% if pending_fines > 0 %}
+                        <button class="mt-3 px-4 py-2 rounded-full shadow-neumorphic text-primary-text font-bold hover:shadow-neumorphic-inset transition-all duration-200">
+                            Pay Now
+                        </button>
+                    {% endif %}
+                </div>
+                <div class="bg-base-bg rounded-2xl p-6 shadow-neumorphic-inset text-center">
+                    <div class="text-3xl font-bold text-primary-text mb-2">${{ total_fines_paid|default:0 }}</div>
+                    <div class="text-primary-text font-semibold">Total Fines Paid</div>
+                </div>
+                <div class="bg-base-bg rounded-2xl p-6 shadow-neumorphic-inset text-center">
+                    <div class="text-3xl font-bold text-success-text mb-2">Good</div>
+                    <div class="text-primary-text font-semibold">Account Standing</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Activity Section -->
+        <section class="bg-base-bg rounded-3xl p-8 shadow-neumorphic">
+            <h2 class="text-3xl font-bold text-primary-text mb-6 text-center">Recent Activity</h2>
+            
+            <div class="space-y-4">
+                <!-- Sample recent activities - replace with dynamic content -->
+                <div class="bg-base-bg rounded-2xl p-4 shadow-neumorphic-inset flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-success-text rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-primary-text font-semibold">Book Returned</p>
+                            <p class="text-primary-text/70 text-sm">"The Great Gatsby" - 2 days ago</p>
+                        </div>
+                    </div>
+                    <div class="text-primary-text/50 text-sm">Jan 22, 2024</div>
+                </div>
+                
+                <div class="bg-base-bg rounded-2xl p-4 shadow-neumorphic-inset flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-primary-text rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-primary-text font-semibold">Book Borrowed</p>
+                            <p class="text-primary-text/70 text-sm">"To Kill a Mockingbird" - 5 days ago</p>
+                        </div>
+                    </div>
+                    <div class="text-primary-text/50 text-sm">Jan 19, 2024</div>
+                </div>
+                
+                <div class="bg-base-bg rounded-2xl p-4 shadow-neumorphic-inset flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-error-text rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-primary-text font-semibold">Overdue Notice</p>
+                            <p class="text-primary-text/70 text-sm">"1984" is now overdue - 1 week ago</p>
+                        </div>
+                    </div>
+                    <div class="text-primary-text/50 text-sm">Jan 17, 2024</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Account Settings Section -->
+        <section class="bg-base-bg rounded-3xl p-8 shadow-neumorphic">
+            <h2 class="text-3xl font-bold text-primary-text mb-6 text-center">Account Settings</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <button class="bg-base-bg rounded-2xl p-6 shadow-neumorphic hover:shadow-neumorphic-inset transition-all duration-200 text-center">
+                    <div class="w-12 h-12 bg-primary-text rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                        </svg>
+                    </div>
+                    <p class="text-primary-text font-semibold">Edit Profile</p>
+                </button>
+                
+                <button class="bg-base-bg rounded-2xl p-6 shadow-neumorphic hover:shadow-neumorphic-inset transition-all duration-200 text-center">
+                    <div class="w-12 h-12 bg-primary-text rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                    </div>
+                    <p class="text-primary-text font-semibold">Change Password</p>
+                </button>
+                
+                <button class="bg-base-bg rounded-2xl p-6 shadow-neumorphic hover:shadow-neumorphic-inset transition-all duration-200 text-center">
+                    <div class="w-12 h-12 bg-primary-text rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5zM4 4v16a2 2 0 002 2h6M4 4h16a2 2 0 012 2v7M4 4L20 20" />
+                        </svg>
+                    </div>
+                    <p class="text-primary-text font-semibold">Notification Settings</p>
+                </button>
+                
+                <a href="{% url 'library:myBorrowed' %}" class="bg-base-bg rounded-2xl p-6 shadow-neumorphic hover:shadow-neumorphic-inset transition-all duration-200 text-center block">
+                    <div class="w-12 h-12 bg-success-text rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <p class="text-primary-text font-semibold">My Borrowed Books</p>
+                </a>
+                
+                <a href="{% url 'library:wishList' %}" class="bg-base-bg rounded-2xl p-6 shadow-neumorphic hover:shadow-neumorphic-inset transition-all duration-200 text-center block">
+                    <div class="w-12 h-12 bg-error-text rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </div>
+                    <p class="text-primary-text font-semibold">My Wishlist</p>
+                </a>
+                
+                <button class="bg-base-bg rounded-2xl p-6 shadow-neumorphic hover:shadow-neumorphic-inset transition-all duration-200 text-center">
+                    <div class="w-12 h-12 bg-dark-element rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </div>
+                    <p class="text-primary-text font-semibold">Download Data</p>
+                </button>
+            </div>
+        </section>
+    </main>
+{% endblock content %}

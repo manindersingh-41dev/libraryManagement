@@ -1,0 +1,20 @@
+
+    <div id="add-author-form" class="max-h-0 opacity-0 overflow-hidden transition-all duration-700 ease-in-out pointer-events-none">
+        <div id="Author-form-content" class="bg-base-bg rounded-xl shadow-neumorphic-inset p-6 space-y-4">
+            <h3 class="text-xl font-bold text-dark-element">Add New Author</h3>
+            <div>
+                <label for="author_name" class="block text-sm font-bold text-primary-text mb-2">Author Name</label>
+                {{author_form.author_name}}
+            </div>
+            <div>
+                <label for="author_address" class="block text-sm font-bold text-primary-text mb-2">Author Address</label>
+                {{author_form.author_address}}
+            </div>
+            <div class="flex justify-end gap-4 pt-2">
+                <!-- This label closes the form by unchecking the checkbox -->
+                <label for="author-toggle" id="cancel-add-author-label" class="font-bold text-primary-text bg-base-bg px-6 py-3 rounded-lg shadow-neumorphic hover:shadow-neumorphic-inset transition-all">Cancel</label>
+                <!-- In Django, this button would submit to a specific view -->
+                <label hx-post="{% url 'library:admin_AddNewBook' %}" hx-target="#add-author-form" hx-swap="outerHTML" id="added-author-label" name="add_author" value="true" for="author-toggle" class="font-bold text-white bg-dark-element px-6 py-3 rounded-lg shadow-neumorphic hover:bg-primary-text transition-all">Add Author</label>
+            </div>
+        </div>
+    </div>

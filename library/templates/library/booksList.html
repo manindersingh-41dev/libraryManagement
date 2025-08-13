@@ -1,0 +1,60 @@
+{% extends 'library/base.html' %}
+
+{% block content %}
+
+        <main class="space-y-6">
+
+            {% include 'library/home_searchBar.html' %}
+            <!-- Table Container with Inset Shadow -->
+             {% if searched %}
+                <div class="text-primary-text font-medium">
+                    <a href="{% url 'library:allBooks' %}">
+                        Clear Filter
+                    </a>
+                </div>
+             {% endif %}
+            <div class="bg-base-bg rounded-2xl shadow-neumorphic-inset p-4 sm:p-6">
+                <!-- Responsive wrapper for the table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <!-- Table Head -->
+                        <thead class="text-primary-text font-bold text-xl">
+                            <tr>
+                                <th class="p-4">Book Title</th>
+                                <th class="p-4">Author</th>
+                                <th class="p-4">Genre</th>
+                                <th class="p-4">Status</th>
+                                
+                            </tr>
+                        </thead>
+                        <!-- Table Body -->
+                        <tbody class="text-primary-text font-medium">
+                            <!-- Row 1 -->
+                            {% for book in books_list %}
+                                
+                                <tr class="{% if forloop.counter|divisibleby:2 %}bg-base-bg{% else %}bg-table-stripe{% endif %}">
+                                    <td class="p-4 rounded-l-xl"> 
+                                        <a href="{% url 'library:bookDetails' book.bookId %}">
+                                            {{book.book_name}}
+                                        </a>
+                                    </td>
+                                    
+                                    <td class="p-4">
+                                        {{book.AuthorId}}
+                                    </td>
+                                    <td class="p-4">{{book.genre}}</td>
+                                    <td class="p-4 text-green-600">Available</td>
+                                    
+                                </tr>
+                                <!-- Spacer Row for visual separation -->
+                                <tr><td class="h-2"></td></tr>
+                            {% endfor %}
+                            <!-- Row 2 -->
+                            
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+{% endblock content%}

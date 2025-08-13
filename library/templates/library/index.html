@@ -1,0 +1,62 @@
+{% extends 'library/base.html' %}
+
+{% block body %}
+
+<div class="bg-base-bg rounded-3xl p-8 shadow-neumorphic w-full max-w-6xl mx-auto my-10 space-y-12">
+
+    <!-- Header with Navigation -->
+    <header class="flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <div class="bg-dark-element p-3 rounded-full shadow-neumorphic-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            </div>
+            <h1 class="text-2xl font-bold text-primary-text text-soft-shadow">Digital Library</h1>
+        </div>
+        <nav class="flex items-center gap-4">
+            <a href="{% url 'library:login' %}" class="px-6 py-2 rounded-full shadow-neumorphic text-primary-text font-bold hover:shadow-neumorphic-inset">Login</a>
+            <a href="{% url 'library:signup' %}" class="px-6 py-2 rounded-full shadow-neumorphic text-primary-text font-bold hover:shadow-neumorphic-inset">Sign Up</a>
+        </nav>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="space-y-16 text-center">
+        
+        <!-- About the Library Section -->
+        <section>
+            <h2 class="text-4xl font-bold text-primary-text text-soft-shadow">A Universe of Stories at Your Fingertips</h2>
+            <p class="max-w-3xl mx-auto mt-4 text-lg text-primary-text/80">
+                Welcome to our sanctuary of knowledge and imagination. Our digital library offers a vast collection of books across every genre, accessible anytime, anywhere. Dive into new worlds, learn new skills, and join a community of passionate readers.
+            </p>
+        </section>
+
+        <!-- Library Images Section -->
+        <section>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Image 1 -->
+                <div class="bg-base-bg p-4 rounded-2xl shadow-neumorphic">
+                    <img src="https://placehold.co/600x400/E6ECF5/6D83A3?text=Cozy+Reading+Nooks" alt="A cozy reading area in the library" class="rounded-xl w-full h-full object-cover">
+                </div>
+                <!-- Image 2 -->
+                <div class="bg-base-bg p-4 rounded-2xl shadow-neumorphic">
+                    <img src="https://placehold.co/600x400/E6ECF5/6D83A3?text=Vast+Bookshelves" alt="Endless bookshelves in the library" class="rounded-xl w-full h-full object-cover">
+                </div>
+                <!-- Image 3 -->
+                <div class="bg-base-bg p-4 rounded-2xl shadow-neumorphic">
+                    <img src="https://placehold.co/600x400/E6ECF5/6D83A3?text=Community+Events" alt="People at a library community event" class="rounded-xl w-full h-full object-cover">
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action: All Books Page -->
+        <section class="py-8">
+            <a href="{% url 'library:allBooks' %}" class="inline-block px-12 py-5 rounded-full shadow-neumorphic text-dark-element font-bold text-xl bg-active-element hover:shadow-neumorphic-inset active:bg-base-bg transition-all duration-200">
+                Explore All Books
+            </a>
+        </section>
+
+    </main>
+
+</div>
+
+
+{% endblock body %}

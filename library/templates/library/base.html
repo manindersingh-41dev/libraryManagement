@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Management System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.2/dist/full.min.css" rel="stylesheet" type="text/css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'base-bg': '#E0F2F1',        // Very light teal
+              'primary-text': '#00796B',   // Muted, dark teal for text
+              'shadow-dark': '#A7C4C2',    // Darker, desaturated teal for shadows
+              'shadow-light': '#FFFFFF',   // White for highlights
+              'dark-element': '#004D40',   // Deep, dark peacock green
+              'active-element': '#B2DFDB', // Light teal for active/inset elements
+              'table-stripe': '#CDEAE8',   // Slightly lighter than active for stripes
+              'overdue-text': '#D32F2F',   // A complementary red for overdue items
+              'success-text': '#2E7D32',   // Deep green for success states
+              'error-text': '#C62828',     // Deep red for error states and warnings
+          },
+          boxShadow: {
+            'neumorphic': '8px 8px 16px #a7c4c2, -8px -8px 16px #ffffff',
+            'neumorphic-inset': 'inset 8px 8px 16px #a7c4c2, inset -8px -8px 16px #ffffff',
+            'neumorphic-sm': '4px 4px 8px #a7c4c2, -4px -4px 8px #ffffff',
+            'neumorphic-inset-sm': 'inset 4px 4px 8px #a7c4c2, inset -4px -4px 8px #ffffff',
+            'neumorphic-xsm': '2px 2px 4px #a7c4c2, -2px -2px 4px #ffffff',
+            'neumorphic-inset-xsm': 'inset 2px 2px 4px #a7c4c2, inset -2px -2px 4px #ffffff',
+          },
+          animation: {
+                'shake': 'shake 0.5s ease-in-out',
+            },
+            keyframes: {
+                shake: {
+                    '0%, 100%': { transform: 'translateX(0)' },
+                    '10%, 30%, 50%, 70%, 90%': { transform: 'translateX(-5px)' },
+                    '20%, 40%, 60%, 80%': { transform: 'translateX(5px)' },
+                }
+            }
+        }
+      }
+    }
+  </script>
+  <style>
+      /* A custom style for the subtle text shadow seen in the design */
+      .text-soft-shadow {
+          text-shadow: 1px 1px 2px #b6bcc490;
+      }
+      table, th, td {
+            border: none;
+        }
+      
+      
+        @keyframes fadeOutMessage {
+            0% {
+                opacity: 1;
+                visibility: visible;
+            }
+            50% {
+                opacity: 0.1;
+                visibility: visible;
+            }
+            100% {
+                opacity: 0;
+                visibility: hidden;
+                height: 0;
+                margin: 0;
+                padding: 0;
+                border: 0;
+            }
+        }
+            
+            .auto-hide-message {
+                animation: fadeOutMessage 3s ease-in-out forwards;
+            }
+  </style>
+</head>
+<body class="bg-base-bg flex items-center justify-center min-h-screen p-4">
+
+  {% block body %}
+      <!-- Navigation Bar -->  
+    
+    <div class="bg-base-bg rounded-3xl p-8 shadow-neumorphic w-full max-w-screen space-y-6">
+
+      {% include 'library/navbar.html' %}
+      
+
+      {% block content %}
+
+      {% endblock content %}
+      
+      {% include 'library/footer.html' %}
+
+    </div>
+
+  {% endblock body %}
+    
+    
+
+  
+</body>
+</html>

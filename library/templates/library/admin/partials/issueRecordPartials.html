@@ -1,0 +1,22 @@
+
+    <label for="select-serial" id="selectSerialLabel" class="block text-sm font-bold text-primary-text mb-2">Book Serial Number</label>
+    
+    {{issueForm.serial}}
+    {{issueForm.serial.errors}}
+    <!-- end of replacing div -->
+
+
+<!-- The card that will slide in -->
+<div id="selected-book-details-card" hx-swap-oob="True">
+    <div id="book-details-card" class="bg-base-bg rounded-2xl p-4 shadow-neumorphic opacity-1">
+        <h3 class="text-xl font-bold text-dark-element mb-6 text-center">Book Details</h3>
+        <div class="flex flex-col items-center text-center gap-4">
+            <img src="https://placehold.co/150x220/E0F2F1/004D40?text=Book" alt="Book Cover" class="rounded-lg shadow-neumorphic-sm w-40 h-56 object-cover">
+            <h4 class="font-bold text-primary-text text-2xl mt-2"> {{book.book_name}} </h4>
+            <p class="text-md text-primary-text/80 -mt-2">by {{book.AuthorId}} <p>
+            <div class="mt-2 text-sm font-semibold text-dark-element p-3 bg-active-element rounded-lg shadow-neumorphic-inset-sm inline-block">
+                {{book.copiesAvailable}} of {{book.noOfCopies}} Copies Available
+            </div>
+        </div>
+    </div>
+</div>

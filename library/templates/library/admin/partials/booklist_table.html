@@ -1,0 +1,72 @@
+{% load library_extras %}
+{% if books_page %}
+    <table class="w-full text-left">
+        <thead class="text-dark-element">
+            <tr class="border-b-2 border-active-element">
+                <th class="p-4">BOOK DETAILS</th>
+                
+                <th class="p-4">GENRE</th>
+                <th class="p-4 text-center">COPIES</th>
+                <th class="p-4 text-center">STATUS</th>
+                <th class="p-4 text-center">ACTIONS</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            {% for book in books_page %}
+                <tr id="book-row-{{book.bookId}}" class="{% if forloop.counter|divisibleby:2 %}bg-table-stripe {% endif %}hover:bg-active-element transition-colors duration-200">
+                    <td class="p-4">
+                        <div class="flex items-center gap-4">
+                            <div>
+                                <a href="{% url 'library:adminBooksDetail' book.bookId %}">
+                                    <p class="font-bold text-primary-text"> {{book.book_name}} </p>
+                                </a>
+                                <p class="text-sm text-primary-text/80"> {{book.AuthorId}} </p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="p-4 font-mono text-primary-text"> {{book.genre}} </td>
+                    <td class="p-4 text-center">
+                        <div class="text-primary-text"><span class="font-bold text-dark-element"> {{book.copiesAvailable}} </span> / {{book.noOfCopies}} </div>
+                        <progress class="progress progress-success w-20 bg-active-element" value="{{ book.copiesAvailable|availability_percent:book.noOfCopies }}" max="100"></progress>
+                    </td>
+                    <td class="p-4 text-center"> 
+                        {% if book.copiesAvailable > 1 %}
+                            <div class="badge badge-success text-green-700 bg-green-100 border-green-300 p-3 font-semibold">
+                            Available
+                            </div>
+                        {% else %}
+                            <div class="badge badge-error text-red-700 bg-red-100 border-red-300 p-3 font-semibold">
+                            Fully Issued
+                            </div>
+                        {% endif %}
+                    </td>
+                    <td class="p-4">
+                        <div class="flex justify-center gap-2">
+                            <!-- add button for add to wishlist -->
+                            <!-- <button class="p-2 rounded-lg shadow-neumorphic-sm hover:shadow-neumorphic-inset-sm"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary-text" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L15.232 5.232z" /></svg></button> -->
+                            
+                            <button hx-delete="{% url 'library:admin_deleteBook' book.bookId %}" hx-target="#book-row-{{book.bookId}}" hx-headers='{"X-CSRFToken": "{{csrf_token}}"}' hx-confirm="Are you want to delete {{book.book_name}}?" class="p-2 rounded-lg shadow-neumorphic-sm hover:shadow-neumorphic-inset-sm"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-error-text" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg></button>
+                        
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            
+            </tbody>
+    </table>
+    {{request.get_full_path}}
+    <div class="flex justify-between items-center mt-auto">
+        <p class="text-sm text-primary-text">Showing {{books_page.start_index}} to {{books_page.end_index}} of books</p>
+        <div class="join shadow-neumorphic-sm rounded-lg">
+            {% if books_page.has_previous %}
+                <button id="pageNav" hx-target="#books-table" hx-swap="innerHTML" hx-get="{{request.get_full_path}}?page={{books_page.previous_page_number}}" hx-headers='{"X-CSRFToken": "{{csrf_token}}"}'  class="join-item btn bg-base-bg text-primary-text">«</button>
+            {% endif %}
+            <button class="join-item btn bg-base-bg text-primary-text">Page X </button>
+            <!-- <button class="join-item btn btn-disabled bg-base-bg text-primary-text">...</button> -->
+            {% if books_page.has_next %}
+            <button id="pageNav" hx-target="#books-table" hx-swap="innerHTML" hx-get="{{request.get_full_path}}?page={{books_page.next_page_number}}" hx-headers='{"X-CSRFToken": "{{csrf_token}}"}'  class="join-item btn bg-base-bg text-primary-text">»</button>
+            {% endif %}
+        </div>
+    </div>
+{% endif %}
